@@ -3,6 +3,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MÖNAC</title>
+    <script>
+      document.documentElement.classList.add("js");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("no-intro");
+      // failsafe: never leave the page hidden if animation.js fails to run
+      setTimeout(function () {
+        document.documentElement.classList.add("logo-landed", "intro-done");
+      }, 9000);
+    </script>
     <!-- Main Icon -->
     <link
       rel="icon"
@@ -33,6 +42,7 @@
   </head>
 
   <body>
+    <div id="splash" aria-hidden="true"></div>
     <main>
      
       <header class="header">
@@ -43,11 +53,23 @@
             <li><a href="#course">Courses</a></li>
           </ul>
           <div class="title">
-            <img
-              src="Images/Golden Omega Emblem on Black.png"
-              alt="MÖNACicon "
-            />
-            <a href="index.html"> MÖNAC</a>
+            <a href="index.html" aria-label="MÖNAC home"><svg class="logo-svg" viewBox="0 0 320 110" role="img" aria-label="MÖNAC">
+              <g class="emblem">
+                <path class="ring" d="M40.7 84.8A36 36 0 1 1 59.3 84.8" fill="none" stroke="currentColor" stroke-width="8"/>
+                <g class="pencil" transform="translate(50 100)" fill="currentColor">
+                  <rect x="-12" y="-72" width="8" height="38" rx="2"/>
+                  <rect x="4" y="-72" width="8" height="38" rx="2"/>
+                  <path fill-rule="evenodd" d="M-14 -30H14L0 0ZM-6 -30L0 -17L6 -30Z"/>
+                </g>
+              </g>
+              <g class="word" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="3">
+                <g class="ltr" transform="translate(96 32)"><path d="M3.5 36V2L15 22L26.5 2V36"/></g>
+                <g class="ltr" transform="translate(142 32)"><circle cx="15" cy="18" r="14.5"/><path stroke="none" fill="currentColor" d="M6.5-12h6v6h-6zM17.5-12h6v6h-6z"/></g>
+                <g class="ltr" transform="translate(188 32)"><path d="M3.5 36V4L26.5 32V0"/></g>
+                <g class="ltr" transform="translate(234 32)" stroke="none" fill="currentColor"><path d="M0 36L12 0H18L30 36H22.5L15 12L7.5 36Z"/><path d="M11.6 36L15 25.5L18.4 36Z"/></g>
+                <g class="ltr" transform="translate(280 32)"><path d="M26.1 8.7A14.5 14.5 0 1 0 26.1 27.3"/></g>
+              </g>
+            </svg></a>
           </div>
 
           <button id="theme-switch">
@@ -91,7 +113,7 @@
       </header>
 
       <section class="Second-Section" id="about">
-        <div class="stat">
+        <div class="stat" data-reveal="stagger">
           <div class="stat-item">
             <h1>4.5</h1>
             <p>80k Reviews</p>
@@ -116,11 +138,11 @@
 
       <section class="Third-Section" >
         <div class="education-content">
-          <div class="education-image">
+          <div class="education-image" data-reveal="left">
             <img src="Images/Education.png" alt="" />
           </div>
 
-          <div class="education-text">
+          <div class="education-text" data-reveal="right">
             <h1>We Provide <span>Smart</span> Online Education</h1>
             <p>
               Our Courses Come With Assigned Projects, Direct Interactions With
@@ -132,7 +154,7 @@
       </section>
 
       <section class="feature-section">
-        <div class="features-top">
+        <div class="features-top" data-reveal="stagger">
           <div class="special-feature">
             <img src="Images/rays-of-light-svgrepo-com.svg" alt="rays" />
             <h2>Our<span>Features</span><br />Special For you</h2>
@@ -148,7 +170,7 @@
           </div>
         </div>
 
-        <div class="feature-grid">
+        <div class="feature-grid" data-reveal="stagger">
           <div class="feature-card">
             <img
               src="Images/certificate-award-achievement-business-honor-bank-security-svgrepo-com.svg"
@@ -183,9 +205,9 @@
         </div>
       </section>
 
-      <section class="popular-courses" id="course">
+      <section class="popular-courses" id="course" data-reveal="section">
         <h1>Popular <span class="course-span">Courses</span></h1>
-        <div class="course-grid">
+        <div class="course-grid" data-reveal="stagger">
           <div class="course-card">
             <img src="Images/First-course.png" alt="first-course" />
             <div class="course-meta">
@@ -219,7 +241,7 @@
       </section>
 
       <section class="easy-start">
-        <div class="easy-content">
+        <div class="easy-content" data-reveal="left">
           <h1>
             Its easy to start
             <br />
@@ -247,13 +269,13 @@
           </div>
         </div>
 
-        <div class="easy-image">
+        <div class="easy-image" data-reveal="zoom">
           <img src="Images/resized_icon_300x300.png" alt="easy-image" />
         </div>
       </section>
 
       <section class="cta-banner">
-        <div class="cta-container">
+        <div class="cta-container" data-reveal="rise">
           <img src="Images/Teacher.png" alt="Teacher" class="cta-img" />
           <div class="cta-text">
             <h3>Get <em>Ready</em> to Started</h3>
@@ -266,9 +288,9 @@
         </div>
       </section>
 
-      <section class="app-promo">
+      <section class="app-promo" data-reveal="section">
         <h2>Try Learning Free On<span>Mobile App</span></h2>
-        <div class="app-store-badges">
+        <div class="app-store-badges" data-reveal="stagger">
           <button class="app-store-badge">
             <img src="Images/playstore.png" alt="" />
             <div class="badge-text">
@@ -287,11 +309,26 @@
       </section>
     </main>
     <footer>
-      <div class="footer-container">
+      <div class="footer-container" data-reveal="rise">
         <div class="footer-left">
           <div class="footer-logo">
-            <img src="Images/Golden Omega Emblem on Black.png" alt="" />
-            <h3>MÖNAC</h3>
+            <svg class="logo-svg" viewBox="0 0 320 110" role="img" aria-label="MÖNAC">
+              <g class="emblem">
+                <path class="ring" d="M40.7 84.8A36 36 0 1 1 59.3 84.8" fill="none" stroke="currentColor" stroke-width="8"/>
+                <g class="pencil" transform="translate(50 100)" fill="currentColor">
+                  <rect x="-12" y="-72" width="8" height="38" rx="2"/>
+                  <rect x="4" y="-72" width="8" height="38" rx="2"/>
+                  <path fill-rule="evenodd" d="M-14 -30H14L0 0ZM-6 -30L0 -17L6 -30Z"/>
+                </g>
+              </g>
+              <g class="word" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="3">
+                <g class="ltr" transform="translate(96 32)"><path d="M3.5 36V2L15 22L26.5 2V36"/></g>
+                <g class="ltr" transform="translate(142 32)"><circle cx="15" cy="18" r="14.5"/><path stroke="none" fill="currentColor" d="M6.5-12h6v6h-6zM17.5-12h6v6h-6z"/></g>
+                <g class="ltr" transform="translate(188 32)"><path d="M3.5 36V4L26.5 32V0"/></g>
+                <g class="ltr" transform="translate(234 32)" stroke="none" fill="currentColor"><path d="M0 36L12 0H18L30 36H22.5L15 12L7.5 36Z"/><path d="M11.6 36L15 25.5L18.4 36Z"/></g>
+                <g class="ltr" transform="translate(280 32)"><path d="M26.1 8.7A14.5 14.5 0 1 0 26.1 27.3"/></g>
+              </g>
+            </svg>
           </div>
           <p>
             Speed up the skill acquisition process by finding unlimited courses
@@ -325,5 +362,6 @@
       </div>
     </footer>
     <script type="text/javascript" src="js/darkmode.js" defer></script>
+    <script type="text/javascript" src="js/animation.js" defer></script>
   </body>
 </html>

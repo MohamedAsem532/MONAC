@@ -1,14 +1,220 @@
-.showNav{
-  animation: showNav 1s ease 1s forwards;
+/* ---------- logo and title shown after animation ---------- */
+.navbar .title a {
+  display: block;
+  line-height: 0;
+  color: #1a1a19;
+}
+.navbar .title .logo-svg {
+  height: 44px;
+  width: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* ---------- 1. splash ---------- */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #ffc75d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #1a1a19;
+}
+#splash .logo-svg {
+  width: min(78vw, 560px);
+  height: auto;
+  overflow: visible;
+  will-change: transform;
+  transform-origin: 0 0;
+}
+#splash .ltr {
   opacity: 0;
 }
-@keyframes showNav {
+html:not(.js) #splash,
+html.no-intro #splash {
+  display: none;
+}
+
+/* hidden until the intro hands over (JS adds .intro-done) */
+.js:not(.no-intro) .navbar .title .logo-svg {
+  visibility: hidden;
+}
+.js:not(.no-intro) .navbar .nav-links,
+.js:not(.no-intro) .navbar #theme-switch,
+.js:not(.no-intro) .navbar .auth,
+.js:not(.no-intro) .navbar .toggle-btn,
+.js:not(.no-intro) .Improve h1,
+.js:not(.no-intro) .Enroll p,
+.js:not(.no-intro) .Enroll button {
+  opacity: 0;
+}
+.js:not(.no-intro) .header::before {
+  opacity: 0;
+}
+
+.js.intro-done .navbar .title .logo-svg {
+  visibility: visible;
+}
+
+.js.logo-landed .navbar .nav-links,
+.js.logo-landed .navbar #theme-switch,
+.js.logo-landed .navbar .auth,
+.js.logo-landed .navbar .toggle-btn {
+  animation: fadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  opacity: 1;
+}
+.js.logo-landed .navbar .auth {
+  animation-delay: 0.08s;
+}
+
+.js.logo-landed .header::before {
+  opacity: 1;
+  animation: heroArt 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
+}
+.js.logo-landed .Improve h1 {
+  opacity: 1;
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
+}
+.js.logo-landed .Improve h1 span {
+  animation: pillIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s backwards;
+  display: inline-block;
+}
+.js.logo-landed .Enroll p {
+  opacity: 1;
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s backwards;
+}
+.js.logo-landed .Enroll button {
+  opacity: 1;
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.7s backwards;
+}
+
+/* ---------- 3. scroll reveal ---------- */
+.js .reveal {
+  opacity: 0;
+}
+.js .reveal.in-view {
+  opacity: 1;
+  /* "backwards" = apply the from-state during the delay only; afterwards the
+     element returns to its normal styles so :hover transforms keep working 
+     
+    --reveal-anim is a custom property here retrieves the value from data-reveal values, fadeUp is fallback
+  */
+  animation: var(--reveal-anim, fadeUp) 0.9s cubic-bezier(0.22, 1, 0.36, 1) 
+    var(--d, 0s) backwards;
+}
+.reveal[data-reveal="left"] {
+  --reveal-anim: slideRight;
+}
+.reveal[data-reveal="right"] {
+  --reveal-anim: slideLeft;
+}
+.reveal[data-reveal="zoom"] {
+  --reveal-anim: zoomIn;
+}
+.reveal[data-reveal="rise"] {
+  --reveal-anim: riseUp;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(-300px);
+    transform: translateY(40px);
   }
   to {
     opacity: 1;
-    transform: translateY(0px);
+    transform: none;
+  }
+}
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(70px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.82) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes riseUp {
+  from {
+    opacity: 0;
+    transform: translateY(90px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes heroArt {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pillIn {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar .title .logo-svg {
+    height: 38px;
+  }
+  .reveal[data-variant="left"],
+  .reveal[data-variant="right"] {
+    --reveal-anim: fadeUp;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+  }
+  .js .reveal.in-view {
+    animation: none;
   }
 }

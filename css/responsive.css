@@ -186,3 +186,22 @@
     justify-content: center;
   }
 }
+@media (max-width: 1200px) {
+  .navbar .nav-links {
+    width: auto;
+    gap: 15px;
+  }
+  .navbar .title {
+    width: auto;
+  }
+  .navbar .auth {
+    width: auto;
+  }
+  .feature-section,
+  .popular-courses {
+    padding: 80px 30px;
+  }
+  .Third-Section {
+    padding: 50px 30px;
+  }
+}

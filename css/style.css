@@ -56,11 +56,10 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  
 }
 
 .navbar .title {
-  font-family: 'Mona', sans-serif;;
+  font-family: "Mona", sans-serif;
   font-style: normal;
   font-weight: 600;
   line-height: 1.6;
@@ -385,6 +384,7 @@ body {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
   border-radius: 16px;
   padding: 30px 20px;
+  height: 309px;
   transition: transform 0.3s ease;
 }
 
@@ -714,7 +714,9 @@ footer {
   align-items: center;
   gap: 5px; /* space between logo and text */
 }
-
+.footer-logo .logo-svg .emblem {
+  color: var(--color-nav-bar);
+}
 .footer-left img {
   max-width: 12%;
 }
@@ -765,23 +767,3 @@ body {
   scroll-behavior: smooth;
 }
 
-
-@media (max-width: 1200px) {
-  .navbar .nav-links {
-    width: auto;
-    gap: 15px;
-  }
-  .navbar .title {
-    width: auto;
-  }
-  .navbar .auth {
-    width: auto;
-  }
-  .feature-section,
-  .popular-courses {
-    padding: 80px 30px;
-  }
-  .Third-Section {
-    padding: 50px 30px;
-  }
-}
