@@ -439,7 +439,8 @@ body {
 }
 
 .course-card {
-  background: #fff;
+  background: var(--color-bg-secondsec);
+  color: var(--text-color);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
   border-radius: 16px;
   padding: 50px 20px;
